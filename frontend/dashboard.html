@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management System</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <header>
+            <h1>Student Management System</h1>
+            <div class="header-actions">
+                <div id="loggedInUser" class="logged-in-user"></div>
+                <button class="btn btn-primary" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <h2>Dashboard</h2>
+            <p id="welcomeMessage">Welcome to the Student Management System.</p>
+
+            <nav class="page-nav">
+                <a class="active" href="dashboard.html">Dashboard</a>
+                <a href="students.html">Students</a>
+                <a href="courses.html">Courses</a>
+                <a href="grades.html">Grades</a>
+                <a href="attendance.html">Attendance</a>
+                <a href="library.html">Library</a>
+                <a href="fees.html">Fees</a>
+            </nav>
+
+            <p id="dashboardError" class="form-error" hidden></p>
+
+            <section class="dashboard-cards" aria-live="polite">
+
+                <div class="card stat-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents" class="stat-value">Loading...</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3>Total Courses</h3>
+                    <p id="totalCourses" class="stat-value">Loading...</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3>Total Departments</h3>
+                    <p id="totalDepartments" class="stat-value">Loading...</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3>Total Lecturers</h3>
+                    <p id="totalLecturers" class="stat-value">Loading...</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3>Total Enrolments</h3>
+                    <p id="totalEnrolments" class="stat-value">Loading...</p>
+                </div>
+
+                <div class="card stat-card">
+                    <h3>Total Library Books</h3>
+                    <p id="totalLibraryBooks" class="stat-value">Loading...</p>
+                </div>
+
+            </section>
+
+            <section class="dashboard-navigation">
+                <h3>Quick Navigation</h3>
+                <nav class="dashboard-menu">
+                    <a href="students.html">Students</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="grades.html">Grades</a>
+                    <a href="attendance.html">Attendance</a>
+                    <a href="library.html">Library</a>
+                    <a href="fees.html">Fees</a>
+                </nav>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

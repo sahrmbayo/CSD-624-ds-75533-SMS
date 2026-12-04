@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - Student Management System</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <header>
+        <h1>Student Management System</h1>
+        <div class="header-actions">
+            <div id="loggedInUser" class="logged-in-user"></div>
+            <button class="btn btn-primary" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <h2>Library</h2>
+        <p class="muted">Manage books, loans, returns, overdue items and fines.</p>
+
+        <nav class="page-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a href="courses.html">Courses</a>
+            <a href="grades.html">Grades</a>
+            <a href="attendance.html">Attendance</a>
+            <a class="active" href="library.html">Library</a>
+            <a href="fees.html">Fees</a>
+        </nav>
+
+        <p id="libraryMessage" hidden></p>
+
+        <div class="card">
+            <h3 id="bookFormTitle">Add Book</h3>
+            <form id="bookForm">
+                <input type="hidden" id="bookId">
+                <div class="form-grid">
+                    <div>
+                        <label for="isbn">ISBN</label>
+                        <input type="text" id="isbn" maxlength="20" required>
+                    </div>
+                    <div>
+                        <label for="title">Title</label>
+                        <input type="text" id="title" maxlength="300" required>
+                    </div>
+                    <div>
+                        <label for="author">Author</label>
+                        <input type="text" id="author" maxlength="200" required>
+                    </div>
+                    <div>
+                        <label for="category">Category</label>
+                        <input type="text" id="category" maxlength="80" required>
+                    </div>
+                    <div>
+                        <label for="publisher">Publisher</label>
+                        <input type="text" id="publisher" maxlength="150">
+                    </div>
+                    <div>
+                        <label for="publishedYear">Published Year</label>
+                        <input type="number" id="publishedYear" min="1900" max="2100">
+                    </div>
+                    <div>
+                        <label for="edition">Edition</label>
+                        <input type="text" id="edition" maxlength="20">
+                    </div>
+                    <div>
+                        <label for="location">Location</label>
+                        <input type="text" id="location" maxlength="50">
+                    </div>
+                    <div>
+                        <label for="totalCopies">Total Copies</label>
+                        <input type="number" id="totalCopies" min="1" value="1" required>
+                    </div>
+                    <div>
+                        <label for="availableCopies">Available Copies</label>
+                        <input type="number" id="availableCopies" min="0" value="1" required>
+                    </div>
+                    <div>
+                        <label for="isDigital">Digital</label>
+                        <select id="isDigital">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="bookSubmitBtn">Add Book</button>
+                    <button type="button" class="btn btn-secondary" id="bookResetBtn">Clear</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Library Books</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ISBN</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Available</th>
+                        <th>Total</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTableBody">
+                    <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Register Loan</h3>
+            <form id="loanForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="loanBookId">Available Book</label>
+                        <select id="loanBookId" required></select>
+                    </div>
+                    <div>
+                        <label for="loanStudentId">Student</label>
+                        <select id="loanStudentId" required></select>
+                    </div>
+                    <div>
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Register Loan</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Current and Recent Loans</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Loan Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Fine</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="loansTableBody">
+                    <tr><td colspan="7">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/library.js"></script>
+</body>
+</html>

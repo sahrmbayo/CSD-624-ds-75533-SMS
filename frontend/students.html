@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Student Management System</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <header>
+        <h1>Student Management System</h1>
+        <div class="header-actions">
+            <div id="loggedInUser" class="logged-in-user"></div>
+            <button class="btn btn-primary" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <h2>Student Management</h2>
+        <p class="muted">View and manage student records.</p>
+
+        <nav class="page-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a class="active" href="students.html">Students</a>
+            <a href="courses.html">Courses</a>
+            <a href="grades.html">Grades</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="library.html">Library</a>
+            <a href="fees.html">Fees</a>
+        </nav>
+
+        <p id="studentMessage" hidden></p>
+
+        <div class="card">
+            <h3>Add New Student</h3>
+            <form id="studentForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="studentNumber">Student Number</label>
+                        <input type="text" id="studentNumber" maxlength="12" required>
+                    </div>
+                    <div>
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" maxlength="80" required>
+                    </div>
+                    <div>
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" maxlength="80" required>
+                    </div>
+                    <div>
+                        <label for="dateOfBirth">Date of Birth</label>
+                        <input type="date" id="dateOfBirth" required>
+                    </div>
+                    <div>
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                            <option value="O">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" maxlength="150" required>
+                    </div>
+                    <div>
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" maxlength="20">
+                    </div>
+                    <div>
+                        <label for="departmentId">Department</label>
+                        <select id="departmentId" required></select>
+                    </div>
+                    <div>
+                        <label for="enrolmentYear">Enrolment Year</label>
+                        <input type="number" id="enrolmentYear" min="2000" max="2099" required>
+                    </div>
+                    <div>
+                        <label for="programmeLevel">Programme Level</label>
+                        <select id="programmeLevel" required>
+                            <option value="">Select Programme</option>
+                            <option value="BSc">BSc</option>
+                            <option value="MSc">MSc</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                    <div class="full-width">
+                        <label for="address">Address</label>
+                        <textarea id="address" rows="3" maxlength="300"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Student</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Student Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Number</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                    <tr><td colspan="5">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/students.js"></script>
+</body>
+</html>

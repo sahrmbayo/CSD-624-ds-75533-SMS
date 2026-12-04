@@ -1,0 +1,9 @@
+node_modules/
+backend/node_modules/
+backend/.env
+.env
+*.log
+_schema_dump.json
+backend/_*.js
+.DS_Store
+Thumbs.db

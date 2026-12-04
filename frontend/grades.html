@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grades - Student Management System</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <header>
+        <h1>Student Management System</h1>
+        <div class="header-actions">
+            <div id="loggedInUser" class="logged-in-user"></div>
+            <button class="btn btn-primary" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <h2>Grades and Assessments</h2>
+        <p class="muted">Record marks for enrolled students using the database grading procedure.</p>
+
+        <nav class="page-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a href="courses.html">Courses</a>
+            <a class="active" href="grades.html">Grades</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="library.html">Library</a>
+            <a href="fees.html">Fees</a>
+        </nav>
+
+        <p id="gradeMessage" hidden></p>
+
+        <div class="card">
+            <h3>Record Grade</h3>
+            <form id="gradeForm">
+                <div class="form-grid">
+                    <div class="full-width">
+                        <label for="enrolmentId">Enrolled Student</label>
+                        <select id="enrolmentId" required></select>
+                    </div>
+                    <div class="full-width">
+                        <label for="assessmentId">Assessment</label>
+                        <select id="assessmentId" required></select>
+                    </div>
+                    <div>
+                        <label for="marksObtained">Marks Obtained</label>
+                        <input type="number" id="marksObtained" min="0" step="0.01" required>
+                    </div>
+                    <div>
+                        <label for="gradedBy">Graded By</label>
+                        <select id="gradedBy"></select>
+                    </div>
+                    <div class="full-width">
+                        <label for="comments">Comments</label>
+                        <textarea id="comments" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Record Grade</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Assessments</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Assessment</th>
+                        <th>Type</th>
+                        <th>Max Marks</th>
+                        <th>Weighting</th>
+                        <th>Due Date</th>
+                    </tr>
+                </thead>
+                <tbody id="assessmentsTableBody">
+                    <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Recorded Grades</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Assessment</th>
+                        <th>Marks</th>
+                        <th>Band</th>
+                        <th>Graded By</th>
+                    </tr>
+                </thead>
+                <tbody id="gradesTableBody">
+                    <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/grades.js"></script>
+</body>
+</html>

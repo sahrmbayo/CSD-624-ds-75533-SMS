@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees - Student Management System</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <header>
+        <h1>Student Management System</h1>
+        <div class="header-actions">
+            <div id="loggedInUser" class="logged-in-user"></div>
+            <button class="btn btn-primary" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <h2>Fees and Payments</h2>
+        <p class="muted">View fee schedules, outstanding balances and record student payments.</p>
+
+        <nav class="page-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a href="courses.html">Courses</a>
+            <a href="grades.html">Grades</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="library.html">Library</a>
+            <a class="active" href="fees.html">Fees</a>
+        </nav>
+
+        <p id="feesMessage" hidden></p>
+
+        <div class="card">
+            <h3>Record Payment</h3>
+            <form id="paymentForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="studentId">Student</label>
+                        <select id="studentId" required></select>
+                    </div>
+                    <div>
+                        <label for="feeId">Fee</label>
+                        <select id="feeId" required></select>
+                    </div>
+                    <div>
+                        <label for="amountPaid">Amount Paid</label>
+                        <input type="number" id="amountPaid" min="0.01" step="0.01" required>
+                    </div>
+                    <div>
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required></select>
+                    </div>
+                    <div>
+                        <label for="paymentDate">Payment Date</label>
+                        <input type="date" id="paymentDate">
+                    </div>
+                    <div>
+                        <label for="transactionRef">Transaction Reference</label>
+                        <input type="text" id="transactionRef" maxlength="50">
+                    </div>
+                    <div class="full-width">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="3" maxlength="300"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Record Payment</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Fee Schedule</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Programme</th>
+                        <th>Fee Type</th>
+                        <th>Amount</th>
+                        <th>Due Date</th>
+                    </tr>
+                </thead>
+                <tbody id="feeScheduleBody">
+                    <tr><td colspan="5">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Outstanding Balances</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Fee</th>
+                        <th>Fee Amount</th>
+                        <th>Paid</th>
+                        <th>Outstanding</th>
+                    </tr>
+                </thead>
+                <tbody id="balancesBody">
+                    <tr><td colspan="5">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Payment History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Fee</th>
+                        <th>Amount Paid</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                        <th>Reference</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentsBody">
+                    <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/fees.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - Student Management System</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <header>
+        <h1>Student Management System</h1>
+        <div class="header-actions">
+            <div id="loggedInUser" class="logged-in-user"></div>
+            <button class="btn btn-primary" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <h2>Attendance</h2>
+        <p class="muted">Record session attendance and review student attendance percentages.</p>
+
+        <nav class="page-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a href="courses.html">Courses</a>
+            <a href="grades.html">Grades</a>
+            <a class="active" href="attendance.html">Attendance</a>
+            <a href="library.html">Library</a>
+            <a href="fees.html">Fees</a>
+        </nav>
+
+        <p id="attendanceMessage" hidden></p>
+
+        <div class="card">
+            <h3>Record Attendance</h3>
+            <form id="attendanceForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="studentId">Student</label>
+                        <select id="studentId" required></select>
+                    </div>
+                    <div>
+                        <label for="timetableId">Timetable Session</label>
+                        <select id="timetableId" required></select>
+                    </div>
+                    <div>
+                        <label for="sessionDate">Session Date</label>
+                        <input type="date" id="sessionDate" required>
+                    </div>
+                    <div>
+                        <label for="status">Status</label>
+                        <select id="status" required></select>
+                    </div>
+                    <div>
+                        <label for="recordedBy">Recorded By</label>
+                        <select id="recordedBy"></select>
+                    </div>
+                    <div class="full-width">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="3" maxlength="300"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Attendance</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Session</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Recorded By</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                    <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Summary</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Total Sessions</th>
+                        <th>Attended</th>
+                        <th>Attendance %</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceSummaryBody">
+                    <tr><td colspan="4">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/attendance.js"></script>
+</body>
+</html>
